@@ -8,9 +8,9 @@ import { Login } from './pages/Login';
 function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-gray-50 font-sans">
+      <div className="flex flex-col items-center gap-8 md:gap-16 min-h-screen w-full bg-background text-main font-sans">
         <Navbar />
-        <main>
+        <main className="feed-container w-full">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/cart" element={<Cart />} />

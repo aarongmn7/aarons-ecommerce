@@ -25,12 +25,12 @@ export function Home() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="text-center mb-12">
-        <h1 className="text-4xl font-extrabold text-gray-900 mb-4 tracking-tight">Novos Lançamentos</h1>
-        <p className="text-xl text-gray-500 max-w-2xl mx-auto">Explore nossa coleção exclusiva com os melhores produtos e ofertas.</p>
+        <h1 className="text-4xl font-extrabold text-main mb-4 tracking-tight">Novos Lançamentos</h1>
+        <p className="text-xl text-muted max-w-2xl mx-auto">Explore nossa coleção exclusiva com os melhores produtos e ofertas.</p>
       </div>
       
       {products.length === 0 ? (
-        <div className="text-center text-gray-500 py-10">Nenhum produto encontrado.</div>
+        <div className="text-center text-muted py-10">Nenhum produto encontrado.</div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {products.map((product) => (

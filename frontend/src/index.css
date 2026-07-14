@@ -1,7 +1,114 @@
 @import "tailwindcss";
 
+@theme {
+  --color-background: var(--bg-global);
+  --color-card: var(--bg-card);
+  --color-main: var(--text-main);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border-color);
+  --color-primary: var(--accent);
+}
+
+:root {
+  /* Light Mode */
+  --bg-global: #ffffff;
+  --bg-card: #ffffff;
+  --text-main: #111827;
+  --text-muted: #6b7280;
+  --border-color: #e5e7eb;
+  --accent: #2563eb;
+}
+
+[data-theme="dark"] {
+  /* Dark Mode */
+  --bg-global: #000000;
+  --bg-card: #0f111a;
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border-color: #1e293b;
+  --accent: #2563eb;
+}
+
 @layer base {
   body {
-    @apply bg-gray-50 text-gray-900 antialiased;
+    @apply bg-background text-main antialiased transition-colors duration-300;
   }
+}
+
+@layer components {
+  .nav-pill {
+    width: 95%;
+    max-width: 1100px;
+    margin: 2rem auto 0 auto;
+    border-radius: 50px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 1rem 2rem;
+  }
+
+  .feed-container {
+    width: 95%;
+    max-width: 1100px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 3rem 2rem 8rem 2rem;
+  }
+
+  /* The switch - the box around the slider */
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+  }
+
+  /* Hide default HTML checkbox */
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  /* The slider */
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--border-color);
+    transition: .4s;
+    border-radius: 50px;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+  }
+
+  input:checked + .slider {
+    background-color: var(--accent);
+  }
+
+  input:checked + .slider:before {
+    transform: translateX(24px);
+  }
+
+  .dynamic-logo {
+    filter: brightness(0);
+    transition: filter 0.3s ease;
+  }
+}
+
+[data-theme="dark"] .dynamic-logo {
+  filter: brightness(0) invert(1);
 }
